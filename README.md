@@ -140,4 +140,4 @@ src/
 
 ## License
 
-No license file has been added yet — feel free to add an `MIT` (or your preferred) `LICENSE` file before making the repository public.
+[MIT](./LICENSE) © 2026 isaleafa. Note that bundled third-party fonts retain their own licenses (see `public/fonts/elfpack-ui-pixel-OFL.txt`).

@@ -140,4 +140,4 @@ src/
 
 ## 开源协议
 
-目前仓库暂未添加 `LICENSE` 文件；正式公开仓库前可以按需补充 `MIT` 或你偏好的开源协议。
+基于 [MIT](./LICENSE) 协议开源 © 2026 isaleafa。仓库内附带的第三方字体遵循其原有开源协议（见 `public/fonts/elfpack-ui-pixel-OFL.txt`）。
