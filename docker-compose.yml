@@ -1,0 +1,36 @@
+services:
+  elfpack:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: elfpack-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3088"
+      ELFPACK_DATA_DIR: /app/.local-data
+      DATABASE_URL: ${DATABASE_URL:-}
+      ELFPACK_GIFT_GLOBAL_HOURLY_LIMIT: ${ELFPACK_GIFT_GLOBAL_HOURLY_LIMIT:-20000}
+      ELFPACK_GIFT_IP_HOURLY_LIMIT: ${ELFPACK_GIFT_IP_HOURLY_LIMIT:-60}
+    ports:
+      - "127.0.0.1:3088:3088"
+    volumes:
+      - ./data:/app/.local-data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3088/api/live >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: elfpack-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflared:/etc/cloudflared:ro
+    depends_on:
+      elfpack:
+        condition: service_healthy
+    environment:
+      TUNNEL_TRANSPORT_PROTOCOL: http2

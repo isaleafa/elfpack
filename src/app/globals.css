@@ -1,0 +1,784 @@
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+}
+
+@font-face {
+  font-family: "ElfPack UI Pixel";
+  src: url("/fonts/elfpack-ui-pixel.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-cabinet: #0b1712;
+  --bg-screen: #10241c;
+  --bg-paper: #f7f1e1;
+  --red-famicom: #d93829;
+  --green-pine: #1e7f4b;
+  --gold-foil: #f2c14e;
+  --ice-cyan: #56cfe1;
+  --naughty-magenta: #e84a7f;
+  --ink-dark: #181a18;
+  --ink-light: #f6f2e9;
+  --border-pixel: #070c09;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-cabinet);
+  color: var(--ink-light);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% -5%, rgba(217, 56, 41, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(30, 127, 75, 0.22), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(242, 193, 78, 0.07), transparent 70%),
+    radial-gradient(rgba(242, 193, 78, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #10241c 0%, #07100c 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 12px 12px, 100% 100%;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(242, 193, 78, 0.85);
+  color: #0b0f0d;
+}
+
+@keyframes pixelSnowFall {
+  to {
+    background-position: 240px 960px, -176px 704px, 132px 396px;
+  }
+}
+
+.px-ambience {
+  display: none;
+}
+
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .px-ambience {
+    display: block;
+  }
+}
+
+.px-snow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(246, 242, 233, 0.62) 2.8px, transparent 4.2px),
+    radial-gradient(circle at 70% 60%, rgba(246, 242, 233, 0.38) 1.7px, transparent 2.9px),
+    radial-gradient(circle at 45% 85%, rgba(158, 222, 231, 0.28) 1.1px, transparent 2.2px);
+  background-size: 240px 192px, 176px 176px, 132px 132px;
+  background-position: 0 0, 0 0, 0 0;
+  animation: pixelSnowFall 46s linear infinite;
+  mask-image: linear-gradient(180deg, #000 12%, rgba(0, 0, 0, 0.65) 68%, transparent 100%);
+}
+
+/* Red / white / green candy-cane rule along the top of the header */
+.px-candy-rule {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #d93829 0 12px, #f7f1e1 12px 18px, #1e7f4b 18px 30px, #f7f1e1 30px 36px);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+.px-cursor-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(620px, 70vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  background: radial-gradient(circle closest-side, rgba(242, 193, 78, 0.22), rgba(81, 177, 122, 0.11) 45%, transparent 100%);
+  transition: opacity 0.25s ease;
+}
+
+.px-cursor-light[data-visible] {
+  opacity: 1;
+}
+
+.px-title-glow {
+  text-shadow: 0 2px 0 #070c09, 0 0 24px rgba(242, 193, 78, 0.22);
+}
+
+.font-ui-pixel,
+.px-heading,
+.px-btn {
+  font-family: "ElfPack UI Pixel", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+.px-heading {
+  text-shadow: 0 2px 0 #9a7344, 0 4px 0 #070c09, 0 0 20px rgba(242, 193, 78, 0.18);
+}
+
+.pack-seam-line {
+  display: block;
+  width: var(--seam-length);
+  height: 3px;
+  transform: translateY(-50%) rotate(var(--seam-angle));
+  transform-origin: left center;
+  background: repeating-linear-gradient(90deg, #fff0a5 0 8px, transparent 8px 13px);
+  filter: drop-shadow(0 1px 1px #291607) drop-shadow(0 0 4px #f2c14e);
+}
+
+.pack-seam-line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #211606;
+  background: #fff0a5;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.pack-seam-tip {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0;
+  padding: 0.125rem 0.45rem;
+  border: 1px solid #f2c14e;
+  background: #10241c;
+  color: #fff0a5;
+  white-space: nowrap;
+}
+
+.pack-seam[data-reversed] .pack-seam-tip {
+  transform: translateX(-100%);
+}
+
+/* Rarity light leaking out of the torn foil seam for SSR / UR / 0.1% Rainbow suspense */
+@keyframes seamRainbowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.pack-seam-glow {
+  width: var(--glow-length, 0px);
+  height: 0;
+  transform-origin: left center;
+  opacity: var(--glow-power, 0);
+  will-change: transform, opacity;
+}
+
+.pack-seam-glow-core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+}
+
+.pack-seam-glow-bloom {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: -36px;
+  height: 54px;
+  border-radius: 999px;
+  filter: blur(14px);
+}
+
+.pack-seam-glow[data-rarity="SSR"] .pack-seam-glow-core {
+  background: linear-gradient(90deg, rgba(255, 227, 216, 0.25), #fff4ee 48%, #f4a28c 85%, rgba(244, 162, 140, 0.15));
+  box-shadow: 0 0 14px 3px rgba(244, 140, 165, 0.85), 0 0 28px 6px rgba(244, 162, 140, 0.55);
+}
+
+.pack-seam-glow[data-rarity="SSR"] .pack-seam-glow-bloom {
+  background: radial-gradient(ellipse at 50% 72%, rgba(255, 215, 200, 0.82) 0%, rgba(244, 140, 165, 0.48) 45%, transparent 78%);
+}
+
+.pack-seam-glow[data-rarity="UR"] .pack-seam-glow-core {
+  background: linear-gradient(90deg, rgba(255, 247, 190, 0.35), #ffffff 45%, #f5c542 82%, rgba(245, 197, 66, 0.2));
+  box-shadow: 0 0 18px 4px rgba(255, 232, 128, 0.96), 0 0 38px 10px rgba(245, 197, 66, 0.68);
+}
+
+.pack-seam-glow[data-rarity="UR"] .pack-seam-glow-bloom {
+  background: radial-gradient(ellipse at 50% 72%, rgba(255, 252, 224, 0.95) 0%, rgba(245, 197, 66, 0.62) 46%, transparent 80%);
+}
+
+.pack-seam-glow[data-rarity="NAUGHTY"] .pack-seam-glow-core {
+  background: linear-gradient(90deg, #ff4d6d, #ffb703, #2ce8a2, #38bdf8, #a855f7, #ff4d6d);
+  background-size: 200% 100%;
+  animation: seamRainbowFlow 1.4s linear infinite;
+  box-shadow: 0 0 18px 4px rgba(255, 255, 255, 0.92), 0 0 36px 9px rgba(168, 85, 247, 0.72), 0 0 46px 12px rgba(56, 189, 248, 0.55);
+}
+
+.pack-seam-glow[data-rarity="NAUGHTY"] .pack-seam-glow-bloom {
+  background: linear-gradient(90deg, rgba(255, 77, 109, 0.72), rgba(255, 183, 3, 0.72), rgba(44, 232, 162, 0.72), rgba(56, 189, 248, 0.75), rgba(168, 85, 247, 0.78));
+  background-size: 200% 100%;
+  animation: seamRainbowFlow 1.8s linear infinite;
+}
+
+@keyframes dex-count-bump {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-0.2em); color: #fff0a5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dex-count-bump {
+    animation: dex-count-bump 380ms steps(4, end);
+  }
+}
+
+/* Face-down card back for locked dex slots: identical for every slot so rarity never leaks */
+.px-card-back {
+  background-color: #0c1a13;
+  background-image:
+    linear-gradient(45deg, rgba(242, 193, 78, 0.05) 25%, transparent 25%, transparent 75%, rgba(242, 193, 78, 0.05) 75%),
+    linear-gradient(45deg, rgba(242, 193, 78, 0.05) 25%, transparent 25%, transparent 75%, rgba(242, 193, 78, 0.05) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.12), inset 0 0 22px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-god-rays {
+    animation: none;
+  }
+}
+
+.font-arcade {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+.px-panel {
+  background: linear-gradient(180deg, rgba(17, 36, 27, 0.92) 0%, rgba(9, 19, 14, 0.92) 100%);
+  border: 2px solid #214032;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(242, 193, 78, 0.12);
+}
+
+.px-paper {
+  background: var(--bg-paper);
+  color: var(--ink-dark);
+  border: 3px solid var(--border-pixel);
+  box-shadow: 5px 5px 0 var(--border-pixel);
+}
+
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.04em;
+  border: 2.5px solid var(--border-pixel);
+  box-shadow: 4px 4px 0 var(--border-pixel), inset 1px 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.px-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.px-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--border-pixel);
+}
+
+.px-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.px-btn-red {
+  background: var(--red-famicom);
+  color: #fffdf7;
+}
+
+.px-btn-gold {
+  background: var(--gold-foil);
+  color: #0b0f0d;
+}
+
+.px-btn-green {
+  background: var(--green-pine);
+  color: #fffdf7;
+}
+
+.px-btn-dark {
+  background: #173025;
+  color: #ece6d8;
+}
+
+@keyframes spinGodRays {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-god-rays {
+  animation: spinGodRays 18s linear infinite;
+}
+
+@keyframes pulseLed {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-led {
+  animation: pulseLed 1.6s steps(2, end) infinite;
+}
+
+@keyframes burstSpark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+  }
+}
+
+.animate-spark {
+  animation: burstSpark 0.85s cubic-bezier(0.14, 0.9, 0.28, 1) forwards;
+}
+
+/* 5-tier collectible card metallic & rainbow borders (Bronze -> Silver -> Rose-Gold -> 24K Gold -> Rainbow Secret) */
+@keyframes rainbowBorderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.dex-card-frame {
+  padding: 3px;
+  border-radius: 14px;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.dex-card-frame:hover {
+  transform: translateY(-4px);
+}
+
+/* N: Burnished Bronze / Copper Card (铜卡) */
+.dex-frame-N {
+  background: linear-gradient(135deg, #7c4820 0%, #c87d4b 38%, #e8b080 58%, #8f4e22 100%);
+  box-shadow: 0 6px 16px rgba(140, 78, 39, 0.22);
+}
+
+/* SR: Polished Silver / Platinum Card (银卡) */
+.dex-frame-SR {
+  background: linear-gradient(135deg, #64748b 0%, #dbe4ee 35%, #ffffff 52%, #94a3b8 75%, #475569 100%);
+  box-shadow: 0 6px 18px rgba(203, 213, 225, 0.24);
+}
+
+/* SSR: Gleaming Rose-Gold / Imperial Amber-Gold Card (玫瑰金卡) */
+.dex-frame-SSR {
+  background: linear-gradient(135deg, #a84c3e 0%, #f4a28c 32%, #ffe3d8 52%, #d97254 78%, #8f3d30 100%);
+  box-shadow: 0 8px 22px rgba(244, 162, 140, 0.3);
+}
+
+/* UR: 24K Royal Pure Gold Card (24K 典藏纯金卡) */
+.dex-frame-UR {
+  background: linear-gradient(135deg, #8f5e08 0%, #f5c542 25%, #fff7be 48%, #e5a114 72%, #fff0a0 88%, #8a5a06 100%);
+  background-size: 200% 200%;
+  animation: rainbowBorderFlow 4.5s ease infinite;
+  box-shadow: 0 0 22px rgba(245, 197, 66, 0.42), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* NAUGHTY: Hidden Prismatic Rainbow Holo Border (彩虹隐藏卡) */
+.dex-frame-NAUGHTY {
+  background: linear-gradient(
+    125deg,
+    #ff4d6d 0%,
+    #ffb703 18%,
+    #2ce8a2 36%,
+    #38bdf8 54%,
+    #a855f7 74%,
+    #ff4d6d 92%,
+    #ffb703 100%
+  );
+  background-size: 260% 260%;
+  animation: rainbowBorderFlow 3.2s linear infinite;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.42), 0 0 14px rgba(56, 189, 248, 0.3);
+}
+
+/* Three-Kingdoms (三国杀) style 5-Card Draw Stage animations */
+.sgs-card-scene {
+  perspective: 1100px;
+}
+
+.sgs-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sgs-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.sgs-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sgs-card-front {
+  transform: rotateY(180deg);
+}
+
+/* Prevent .dex-card-frame:hover translateY from clobbering rotateY(180deg) on flipped 3D faces! */
+.sgs-card-front.dex-card-frame:hover {
+  transform: rotateY(180deg);
+}
+
+@keyframes sgsDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-38px) scale(0.76) rotate(-4deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.sgs-deal-in {
+  opacity: 0;
+  animation: sgsDealIn 0.36s cubic-bezier(0.18, 0.9, 0.32, 1.1) forwards;
+}
+
+@keyframes sgsChargeShake {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.04);
+  }
+  20% {
+    transform: translate(-3px, -2px) scale(1.06) rotate(-1.6deg);
+  }
+  40% {
+    transform: translate(3px, 1px) scale(1.07) rotate(1.6deg);
+  }
+  60% {
+    transform: translate(-2px, 2px) scale(1.08) rotate(-1.2deg);
+  }
+  80% {
+    transform: translate(2px, -2px) scale(1.09) rotate(1.2deg);
+  }
+}
+
+.sgs-charging-UR {
+  animation: sgsChargeShake 0.18s linear infinite;
+  box-shadow: 0 0 32px rgba(245, 197, 66, 0.95), 0 0 60px rgba(255, 244, 180, 0.65) !important;
+}
+
+.sgs-charging-NAUGHTY {
+  animation: sgsChargeShake 0.14s linear infinite;
+  box-shadow: 0 0 36px rgba(255, 77, 109, 0.95), 0 0 64px rgba(56, 189, 248, 0.85) !important;
+}
+
+@keyframes sgsBackTeaseGold {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(245, 197, 66, 0.35), inset 0 0 12px rgba(245, 197, 66, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(245, 197, 66, 0.82), inset 0 0 20px rgba(255, 240, 160, 0.34);
+  }
+}
+
+@keyframes sgsBackTeaseRainbow {
+  0%,
+  100% {
+    box-shadow: 0 0 16px rgba(255, 77, 109, 0.65), 0 0 28px rgba(56, 189, 248, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.9), 0 0 42px rgba(44, 232, 162, 0.72);
+  }
+}
+
+.sgs-back-tease-N {
+  box-shadow: 0 6px 14px rgba(180, 110, 58, 0.22);
+}
+
+.sgs-back-tease-SR {
+  box-shadow: 0 0 14px rgba(148, 210, 255, 0.34), inset 0 0 10px rgba(203, 213, 225, 0.14);
+}
+
+.sgs-back-tease-SSR {
+  box-shadow: 0 0 18px rgba(244, 162, 140, 0.5), inset 0 0 12px rgba(255, 122, 162, 0.22);
+}
+
+.sgs-back-tease-UR {
+  animation: sgsBackTeaseGold 1.45s ease-in-out infinite;
+}
+
+.sgs-back-tease-NAUGHTY {
+  animation: sgsBackTeaseRainbow 1.15s ease-in-out infinite;
+}
+
+/* Distinct 5-tier revealed card glow + holographic sweep shimmer */
+@keyframes sgsShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.sgs-card-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.sgs-card-sheen::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 48%;
+  animation: sgsShimmerSweep 2.8s ease-in-out infinite;
+}
+
+.sgs-sheen-N::after {
+  background: linear-gradient(90deg, transparent, rgba(232, 176, 128, 0.16), transparent);
+  animation-duration: 4.5s;
+}
+
+.sgs-sheen-SR::after {
+  background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.34), rgba(255, 255, 255, 0.42), transparent);
+  animation-duration: 3.1s;
+}
+
+.sgs-sheen-SSR::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 168, 192, 0.38), rgba(255, 232, 220, 0.5), transparent);
+  animation-duration: 2.5s;
+}
+
+.sgs-sheen-UR::after {
+  background: linear-gradient(90deg, transparent, rgba(245, 197, 66, 0.46), rgba(255, 252, 210, 0.72), transparent);
+  animation-duration: 2.0s;
+}
+
+.sgs-sheen-NAUGHTY::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 77, 109, 0.45),
+    rgba(255, 214, 10, 0.52),
+    rgba(56, 189, 248, 0.55),
+    rgba(168, 85, 247, 0.48),
+    transparent
+  );
+  animation-duration: 1.7s;
+}
+
+.sgs-glow-N {
+  box-shadow: 0 6px 16px rgba(180, 105, 48, 0.34);
+}
+
+.sgs-glow-SR {
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.44), 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+.sgs-glow-SSR {
+  box-shadow: 0 0 24px rgba(244, 140, 165, 0.56), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.sgs-glow-UR {
+  box-shadow: 0 0 30px rgba(245, 197, 66, 0.72), 0 0 14px rgba(255, 245, 180, 0.55);
+}
+
+.sgs-glow-NAUGHTY {
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.72), 0 0 22px rgba(56, 189, 248, 0.55), 0 0 14px rgba(255, 77, 109, 0.52);
+}
+
+@keyframes sgsBurstRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.sgs-burst-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  pointer-events: none;
+  animation: sgsBurstRing 0.58s cubic-bezier(0.16, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes sgsFlashFade {
+  0% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.sgs-stage-flash {
+  animation: sgsFlashFade 0.65s ease-out forwards;
+}
+
+/* Dramatic close-up rare-card spotlight animations (blinding impact flare + backlit corona + rising embers) */
+@keyframes spotlightFlashBurst {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.spotlight-flash-burst {
+  animation: spotlightFlashBurst 0.62s cubic-bezier(0.16, 0.9, 0.28, 1) forwards;
+}
+
+@keyframes spotlightLensFlare {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.12) scaleY(2.2);
+  }
+  18% {
+    opacity: 1;
+    transform: scaleX(1.15) scaleY(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.65) scaleY(0.25);
+  }
+}
+
+.spotlight-lens-flare {
+  animation: spotlightLensFlare 0.68s cubic-bezier(0.14, 0.9, 0.25, 1) forwards;
+}
+
+@keyframes spotlightCardPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(18px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.spotlight-card-pop {
+  opacity: 0;
+  animation: spotlightCardPop 0.48s cubic-bezier(0.16, 0.92, 0.28, 1) 0.14s forwards;
+}
+
+@keyframes spotlightPanelIn {
+  0% {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.spotlight-panel-in {
+  opacity: 0;
+  animation: spotlightPanelIn 0.46s cubic-bezier(0.16, 0.92, 0.28, 1) 0.26s forwards;
+}
+
+@keyframes spotlightCoronaPulse {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.spotlight-corona-pulse {
+  animation: spotlightCoronaPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes spotlightEmberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.45);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 14px), -260px, 0) scale(1.1);
+  }
+}
+
+.spotlight-ember {
+  animation: spotlightEmberRise var(--ember-dur, 2.8s) ease-out var(--ember-delay, 0s) infinite;
+}
